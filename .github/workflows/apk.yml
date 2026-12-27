@@ -1,0 +1,32 @@
+name: Buat APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: penyewa
+            label: ArenaKu
+          - app: mitra
+            label: ArenaKu Mitra
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter create --platforms=android --project-name arenaku_${{ matrix.app }} .
+      - run: python3 siapkan.py
+      - run: sed -i 's/android:label="[^"]*"/android:label="${{ matrix.label }}"/' android/app/src/main/AndroidManifest.xml
+      - run: for d in android/app/src/main/res/mipmap-*dpi; do convert ikon-${{ matrix.app }}.png -resize 192x192 $d/ic_launcher.png; done
+      - run: flutter pub get
+      - run: flutter build apk --release --dart-define=APLIKASI=${{ matrix.app }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: APK-${{ matrix.app }}
+          path: build/app/outputs/flutter-apk/app-release.apk
