@@ -1,0 +1,19 @@
+name: arenaku
+description: Aplikasi booking lapangan olahraga ArenaKu
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.10.0
+  webview_flutter_android: ^4.0.0
+  image_picker: ^1.1.2
+  url_launcher: ^6.3.0
+  geolocator: ^13.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/penyewa.html
+    - assets/mitra.html
